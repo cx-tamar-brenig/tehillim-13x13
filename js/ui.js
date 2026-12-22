@@ -6,7 +6,9 @@ import {
   getDayStats,
   getGrandTotalCheckins,
   getLeaderboardStats,
+  getMaxUnlockedDay,
   isChecked,
+  isDayUnlocked,
 } from "./logic.js";
 
 const { participants, totalDays, title, footerDatesLabel } = CHALLENGE_CONFIG;
@@ -70,28 +72,37 @@ function renderDayPills(checkins, selectedDay, onSelectDay) {
     const { reported } = getDayStats(checkins, d);
     const active = d === selectedDay;
     const allDone = reported.length === participants.length;
+    const unlocked = isDayUnlocked(d);
     const btn = document.createElement("button");
+    btn.type = "button";
+    btn.disabled = !unlocked;
+    btn.title = unlocked ? `יום ${d}` : `יום ${d} ייפתח ב-${formatShortDate(DAY_DATES[d - 1])}`;
     btn.className = `py-2 px-1 rounded-xl text-center border transition ${
-      active
-        ? "bg-navy-900 text-white border-navy-900 shadow"
-        : allDone
-          ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
-          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+      !unlocked
+        ? "bg-slate-100/70 text-slate-300 border-slate-200/70 opacity-50 cursor-not-allowed"
+        : active
+          ? "bg-navy-900 text-white border-navy-900 shadow"
+          : allDone
+            ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
     }`;
     btn.innerHTML = `
       <div class="text-xs font-extrabold leading-none">${d}</div>
       <div class="text-[10px] mt-1 ${active ? "text-gold-200" : "text-slate-400"}">${reported.length}/${participants.length}</div>
     `;
-    btn.addEventListener("click", () => onSelectDay(d));
+    if (unlocked) {
+      btn.addEventListener("click", () => onSelectDay(d));
+    }
     container.appendChild(btn);
   }
 }
 
 export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
+  const maxDay = getMaxUnlockedDay();
   document.getElementById("selected-day-title").textContent = `יום ${selectedDay} מתוך ${totalDays}`;
   document.getElementById("selected-day-date").textContent = formatFullDate(DAY_DATES[selectedDay - 1]);
   document.getElementById("prev-day-btn").disabled = selectedDay <= 1;
-  document.getElementById("next-day-btn").disabled = selectedDay >= totalDays;
+  document.getElementById("next-day-btn").disabled = selectedDay >= totalDays || selectedDay >= maxDay;
 
   renderDayPills(checkins, selectedDay, onSelectDay);
 
@@ -152,7 +163,8 @@ export function renderMatrix(checkins, selectedDay, onToggle) {
   let headHtml = `<th class="py-3 px-3 text-right font-extrabold text-navy-900 min-w-[110px]">משתתף</th>`;
   for (let d = 1; d <= totalDays; d++) {
     const isCurrent = d === selectedDay;
-    headHtml += `<th class="py-2.5 px-1 text-center ${isCurrent ? "bg-gold-100/70 rounded-t-xl" : ""}">
+    const unlocked = isDayUnlocked(d);
+    headHtml += `<th class="py-2.5 px-1 text-center ${isCurrent ? "bg-gold-100/70 rounded-t-xl" : ""} ${!unlocked ? "opacity-50" : ""}">
       <div class="text-xs font-extrabold ${isCurrent ? "text-navy-900" : "text-slate-700"}">${d}</div>
       <div class="text-[10px] font-normal text-slate-400">${formatShortDate(DAY_DATES[d - 1])}</div>
     </th>`;
@@ -177,17 +189,26 @@ export function renderMatrix(checkins, selectedDay, onToggle) {
       const checked = isChecked(checkins, d, name);
       if (checked) rowTotal++;
       const isCurrent = d === selectedDay;
+      const unlocked = isDayUnlocked(d);
       const td = document.createElement("td");
       td.className = `py-2 px-1 text-center ${isCurrent ? "bg-gold-100/30" : ""}`;
       const btn = document.createElement("button");
+      btn.type = "button";
+      btn.disabled = !unlocked;
       btn.className = `w-8 h-8 mx-auto rounded-lg flex items-center justify-center text-xs font-black transition ${
-        checked
-          ? "bg-emerald-500 text-white shadow-sm hover:bg-emerald-600"
-          : "bg-slate-100 text-slate-300 hover:bg-gold-100 hover:text-gold-600"
+        !unlocked
+          ? "bg-slate-100/60 text-slate-200 opacity-50 cursor-not-allowed"
+          : checked
+            ? "bg-emerald-500 text-white shadow-sm hover:bg-emerald-600"
+            : "bg-slate-100 text-slate-300 hover:bg-gold-100 hover:text-gold-600"
       }`;
       btn.textContent = checked ? "V" : "·";
-      btn.title = `${name} - יום ${d} (${formatShortDate(DAY_DATES[d - 1])})`;
-      btn.addEventListener("click", () => onToggle(d, name));
+      btn.title = unlocked
+        ? `${name} - יום ${d} (${formatShortDate(DAY_DATES[d - 1])})`
+        : `יום ${d} עדיין לא נפתח`;
+      if (unlocked) {
+        btn.addEventListener("click", () => onToggle(d, name));
+      }
       td.appendChild(btn);
       tr.appendChild(td);
     }

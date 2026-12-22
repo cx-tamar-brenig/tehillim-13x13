@@ -15,12 +15,20 @@ export function formatFullDate(dt) {
   return `יום ${hebrewDays[dt.getDay()]}, ${String(dt.getDate()).padStart(2, "0")}.${String(dt.getMonth() + 1).padStart(2, "0")}.${dt.getFullYear()}`;
 }
 
-export function getDefaultDay() {
+export function getMaxUnlockedDay() {
   const now = new Date();
   const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const startMidnight = new Date(DAY_DATES[0].getFullYear(), DAY_DATES[0].getMonth(), DAY_DATES[0].getDate());
   const diff = Math.floor((todayMidnight - startMidnight) / (1000 * 60 * 60 * 24)) + 1;
   return Math.max(1, Math.min(totalDays, diff));
+}
+
+export function isDayUnlocked(dayNum) {
+  return dayNum <= getMaxUnlockedDay();
+}
+
+export function getDefaultDay() {
+  return getMaxUnlockedDay();
 }
 
 export function isChecked(checkins, dayNum, name) {

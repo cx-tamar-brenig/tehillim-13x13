@@ -9,7 +9,9 @@ import {
   buildDailySummaryText,
   buildFinalSummaryText,
   getDefaultDay,
+  getMaxUnlockedDay,
   isChecked,
+  isDayUnlocked,
 } from "./logic.js";
 import {
   bindPsalmModal,
@@ -61,6 +63,10 @@ function renderAll() {
   renderKPIs(state.checkins, state.selectedDay);
   renderDaily(state.checkins, state.selectedDay, {
     onSelectDay: (day) => {
+      if (!isDayUnlocked(day)) {
+        showToast("עדיין לא הגיע התאריך של היום הזה", "⏳");
+        return;
+      }
       state.selectedDay = day;
       renderAll();
     },
@@ -71,6 +77,11 @@ function renderAll() {
 }
 
 async function toggleParticipant(dayNum, name) {
+  if (!isDayUnlocked(dayNum)) {
+    showToast("אי אפשר לדווח על יום שעדיין לא הגיע", "⏳");
+    return;
+  }
+
   const dayKey = `day_${dayNum}`;
   const newVal = !isChecked(state.checkins, dayNum, name);
 
@@ -118,9 +129,12 @@ function bindEvents() {
   });
 
   document.getElementById("next-day-btn").addEventListener("click", () => {
-    if (state.selectedDay < CHALLENGE_CONFIG.totalDays) {
+    const maxDay = getMaxUnlockedDay();
+    if (state.selectedDay < CHALLENGE_CONFIG.totalDays && state.selectedDay < maxDay) {
       state.selectedDay++;
       renderAll();
+    } else {
+      showToast("עדיין לא הגיע התאריך של היום הבא", "⏳");
     }
   });
 
