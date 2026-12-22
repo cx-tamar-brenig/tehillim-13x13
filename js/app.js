@@ -8,6 +8,7 @@ import {
 import {
   buildDailySummaryText,
   buildFinalSummaryText,
+  canUpdateParticipant,
   getDefaultDay,
   getMaxUnlockedDay,
   isChecked,
@@ -16,6 +17,7 @@ import {
 import {
   bindPsalmModal,
   renderActiveTab,
+  renderActorSelector,
   renderDaily,
   renderFooter,
   renderKPIs,
@@ -25,9 +27,28 @@ import {
   showToast,
 } from "./ui.js";
 
+function loadCurrentActor() {
+  try {
+    const saved = localStorage.getItem(CHALLENGE_CONFIG.actorStorageKey);
+    if (saved && CHALLENGE_CONFIG.participants.includes(saved)) return saved;
+  } catch {
+    // התעלמות משגיאות אחסון מקומי
+  }
+  return "תמר";
+}
+
+function saveCurrentActor(actor) {
+  try {
+    localStorage.setItem(CHALLENGE_CONFIG.actorStorageKey, actor);
+  } catch {
+    // התעלמות משגיאות אחסון מקומי
+  }
+}
+
 const state = {
   selectedDay: getDefaultDay(),
   activeTab: "daily",
+  currentActor: loadCurrentActor(),
   checkins: loadLocalCache(),
 };
 
@@ -61,9 +82,15 @@ async function copyText(text, successMsg) {
 }
 
 function renderAll() {
+  renderActorSelector(state.currentActor, (actor) => {
+    state.currentActor = actor;
+    saveCurrentActor(actor);
+    renderAll();
+    showToast(`מחובר כעת כ: ${actor}`, "👤");
+  });
   renderActiveTab(state.activeTab);
   renderKPIs(state.checkins, state.selectedDay);
-  renderDaily(state.checkins, state.selectedDay, {
+  renderDaily(state.checkins, state.selectedDay, state.currentActor, {
     onSelectDay: (day) => {
       if (!isDayUnlocked(day)) {
         showToast("עדיין לא הגיע התאריך של היום הזה", "⏳");
@@ -74,13 +101,17 @@ function renderAll() {
     },
     onToggle: toggleParticipant,
   });
-  renderMatrix(state.checkins, state.selectedDay, toggleParticipant);
+  renderMatrix(state.checkins, state.selectedDay, state.currentActor, toggleParticipant);
   renderLeaderboard(state.checkins);
 }
 
 async function toggleParticipant(dayNum, name) {
   if (!isDayUnlocked(dayNum)) {
     showToast("אי אפשר לדווח על יום שעדיין לא הגיע", "⏳");
+    return;
+  }
+  if (!canUpdateParticipant(state.currentActor, name)) {
+    showToast(`אין הרשאה ל-${state.currentActor} לעדכן עבור ${name}`, "🔒");
     return;
   }
 

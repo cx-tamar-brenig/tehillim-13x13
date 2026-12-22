@@ -1,6 +1,7 @@
 import { CHALLENGE_CONFIG } from "./config.js";
 import {
   DAY_DATES,
+  canUpdateParticipant,
   formatFullDate,
   formatShortDate,
   getDayStats,
@@ -28,6 +29,20 @@ export function setSyncStatus(connected, text) {
   const dot = document.getElementById("sync-dot");
   dot.className = `w-2.5 h-2.5 rounded-full ${connected ? "bg-emerald-400" : "bg-amber-400"}`;
   document.getElementById("sync-text").textContent = text;
+}
+
+export function renderActorSelector(currentActor, onActorChange) {
+  const select = document.getElementById("current-actor-select");
+  if (!select) return;
+  select.innerHTML = "";
+  participants.forEach((name) => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = name;
+    opt.selected = name === currentActor;
+    select.appendChild(opt);
+  });
+  select.onchange = () => onActorChange(select.value);
 }
 
 export function renderFooter() {
@@ -98,7 +113,7 @@ function renderDayPills(checkins, selectedDay, onSelectDay) {
   }
 }
 
-export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
+export function renderDaily(checkins, selectedDay, currentActor, { onSelectDay, onToggle }) {
   const maxDay = getMaxUnlockedDay();
   const dayUnlocked = isDayUnlocked(selectedDay);
   document.getElementById("selected-day-title").textContent = `יום ${selectedDay} מתוך ${totalDays}`;
@@ -118,17 +133,31 @@ export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
 
   participants.forEach((name) => {
     const checked = isChecked(checkins, selectedDay, name);
+    const permitted = canUpdateParticipant(currentActor, name);
+    const allowed = dayUnlocked && permitted;
     const initial = name.charAt(0);
     const card = document.createElement("button");
     card.type = "button";
-    card.disabled = !dayUnlocked;
+    card.disabled = !allowed;
+    card.title = !dayUnlocked
+      ? "טרם נפתח"
+      : permitted
+        ? `לחצו לסימון או ביטול V עבור ${name}`
+        : `אין הרשאה ל-${currentActor} לעדכן עבור ${name}`;
     card.className = `check-pop group flex items-center gap-3 p-3.5 rounded-2xl border-2 text-right transition-all ${
-      !dayUnlocked
+      !allowed
         ? "bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed"
         : checked
           ? "bg-emerald-50 border-emerald-500 shadow-sm"
           : "bg-white border-slate-200 hover:border-gold-400 hover:bg-gold-100/20"
     }`;
+    const statusText = checked
+      ? "סימן V ✓"
+      : !dayUnlocked
+        ? "טרם נפתח"
+        : permitted
+          ? "טרם דיווח"
+          : "לצפייה בלבד";
     card.innerHTML = `
       <div class="w-11 h-11 rounded-xl flex items-center justify-center text-base font-black flex-shrink-0 transition ${
         checked
@@ -140,7 +169,7 @@ export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
       <div class="flex-1 min-w-0">
         <div class="font-bold text-base text-navy-900 truncate">${name}</div>
         <div class="text-[11px] font-semibold ${checked ? "text-emerald-700" : "text-slate-400"}">
-          ${checked ? "סימן V ✓" : dayUnlocked ? "טרם דיווח" : "טרם נפתח"}
+          ${statusText}
         </div>
       </div>
       <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0 ${
@@ -151,7 +180,7 @@ export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
         ${checked ? "V" : ""}
       </div>
     `;
-    if (dayUnlocked) {
+    if (allowed) {
       card.addEventListener("click", () => onToggle(selectedDay, name));
     }
     grid.appendChild(card);
@@ -163,7 +192,7 @@ export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
   document.getElementById("missing-list").textContent = missing.length ? missing.join(", ") : "כולם דיווחו היום! 🎉";
 }
 
-export function renderMatrix(checkins, selectedDay, onToggle) {
+export function renderMatrix(checkins, selectedDay, currentActor, onToggle) {
   const thead = document.getElementById("matrix-head");
   const tbody = document.getElementById("matrix-body");
 
@@ -192,28 +221,33 @@ export function renderMatrix(checkins, selectedDay, onToggle) {
     tr.appendChild(nameTd);
 
     let rowTotal = 0;
+    const permitted = canUpdateParticipant(currentActor, name);
+
     for (let d = 1; d <= totalDays; d++) {
       const checked = isChecked(checkins, d, name);
       if (checked) rowTotal++;
       const isCurrent = d === selectedDay;
       const unlocked = isDayUnlocked(d);
+      const allowed = unlocked && permitted;
       const td = document.createElement("td");
       td.className = `py-2 px-1 text-center ${isCurrent ? "bg-gold-100/30" : ""}`;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.disabled = !unlocked;
+      btn.disabled = !allowed;
       btn.className = `w-8 h-8 mx-auto rounded-lg flex items-center justify-center text-xs font-black transition ${
-        !unlocked
+        !allowed
           ? "bg-slate-100/60 text-slate-200 opacity-50 cursor-not-allowed"
           : checked
             ? "bg-emerald-500 text-white shadow-sm hover:bg-emerald-600"
             : "bg-slate-100 text-slate-300 hover:bg-gold-100 hover:text-gold-600"
       }`;
       btn.textContent = checked ? "V" : "·";
-      btn.title = unlocked
-        ? `${name} - יום ${d} (${formatShortDate(DAY_DATES[d - 1])})`
-        : `יום ${d} עדיין לא נפתח`;
-      if (unlocked) {
+      btn.title = !unlocked
+        ? `יום ${d} עדיין לא נפתח`
+        : permitted
+          ? `${name} - יום ${d} (${formatShortDate(DAY_DATES[d - 1])})`
+          : `אין הרשאה ל-${currentActor} לעדכן עבור ${name}`;
+      if (allowed) {
         btn.addEventListener("click", () => onToggle(d, name));
       }
       td.appendChild(btn);

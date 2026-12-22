@@ -1,6 +1,6 @@
 import { CHALLENGE_CONFIG } from "./config.js";
 
-const { participants, totalDays, startDateStr, hebrewDays, title } = CHALLENGE_CONFIG;
+const { participants, totalDays, startDateStr, hebrewDays, title, updatePermissions } = CHALLENGE_CONFIG;
 
 export const DAY_DATES = Array.from({ length: totalDays }, (_, i) => {
   const [y, m, d] = startDateStr.split("-").map(Number);
@@ -44,6 +44,15 @@ export function getDaysRemaining() {
   );
   const diffDays = Math.ceil((endMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
   return Math.max(0, Math.min(totalDays, diffDays));
+}
+
+export function canUpdateParticipant(actorName, targetName) {
+  if (!actorName || !targetName) return false;
+  const allowed = updatePermissions?.[actorName];
+  if (Array.isArray(allowed)) {
+    return allowed.includes(targetName);
+  }
+  return actorName === targetName;
 }
 
 export function isChecked(checkins, dayNum, name) {
