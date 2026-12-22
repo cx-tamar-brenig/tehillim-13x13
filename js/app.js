@@ -1,0 +1,148 @@
+import { CHALLENGE_CONFIG } from "./config.js";
+import {
+  fetchCheckinsFromSupabase,
+  loadLocalCache,
+  saveLocalCache,
+  upsertCheckinToSupabase,
+} from "./db.js";
+import {
+  buildDailySummaryText,
+  buildFinalSummaryText,
+  getDefaultDay,
+  isChecked,
+} from "./logic.js";
+import {
+  bindPsalmModal,
+  renderActiveTab,
+  renderDaily,
+  renderFooter,
+  renderKPIs,
+  renderLeaderboard,
+  renderMatrix,
+  setSyncStatus,
+  showToast,
+} from "./ui.js";
+
+const state = {
+  selectedDay: getDefaultDay(),
+  activeTab: "daily",
+  checkins: loadLocalCache(),
+};
+
+async function copyText(text, successMsg) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg, "📋");
+      return;
+    }
+  } catch {
+    // מעבר ל-fallback למטה
+  }
+
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast(successMsg, "📋");
+  } catch {
+    showToast("לא הצלחנו להעתיק", "⚠️");
+  } finally {
+    document.body.removeChild(ta);
+  }
+}
+
+function renderAll() {
+  renderActiveTab(state.activeTab);
+  renderKPIs(state.checkins, state.selectedDay);
+  renderDaily(state.checkins, state.selectedDay, {
+    onSelectDay: (day) => {
+      state.selectedDay = day;
+      renderAll();
+    },
+    onToggle: toggleParticipant,
+  });
+  renderMatrix(state.checkins, state.selectedDay, toggleParticipant);
+  renderLeaderboard(state.checkins);
+}
+
+async function toggleParticipant(dayNum, name) {
+  const dayKey = `day_${dayNum}`;
+  const newVal = !isChecked(state.checkins, dayNum, name);
+
+  if (!state.checkins[dayKey]) state.checkins[dayKey] = {};
+  state.checkins[dayKey][name] = newVal;
+  saveLocalCache(state.checkins);
+  renderAll();
+
+  try {
+    await upsertCheckinToSupabase(dayNum, name, newVal);
+    setSyncStatus(true, "מסונכרן עם Supabase");
+  } catch (err) {
+    console.error("Supabase write error:", err);
+    setSyncStatus(false, `נשמר מקומית (${err.message})`);
+    showToast("לא סונכרן לשרת — נשמר מקומית", "⚠️");
+  }
+}
+
+async function syncNow() {
+  try {
+    const remote = await fetchCheckinsFromSupabase();
+    state.checkins = remote;
+    saveLocalCache(state.checkins);
+    setSyncStatus(true, "מסונכרן עם Supabase");
+    renderAll();
+  } catch (err) {
+    console.error("Supabase read error:", err);
+    setSyncStatus(false, `שגיאת סנכרון (${err.message})`);
+  }
+}
+
+function bindEvents() {
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeTab = btn.dataset.tab;
+      renderActiveTab(state.activeTab);
+    });
+  });
+
+  document.getElementById("prev-day-btn").addEventListener("click", () => {
+    if (state.selectedDay > 1) {
+      state.selectedDay--;
+      renderAll();
+    }
+  });
+
+  document.getElementById("next-day-btn").addEventListener("click", () => {
+    if (state.selectedDay < CHALLENGE_CONFIG.totalDays) {
+      state.selectedDay++;
+      renderAll();
+    }
+  });
+
+  document.getElementById("copy-summary-btn").addEventListener("click", () => {
+    copyText(
+      buildDailySummaryText(state.checkins, state.selectedDay),
+      "סיכום היום הועתק! מוכן להדבקה ב-Google Chat"
+    );
+  });
+
+  document.getElementById("copy-final-summary-btn").addEventListener("click", () => {
+    copyText(
+      buildFinalSummaryText(state.checkins),
+      "הסיכום הסופי הועתק! מוכן להדבקה ב-Google Chat"
+    );
+  });
+
+  bindPsalmModal();
+}
+
+bindEvents();
+renderFooter();
+renderAll();
+syncNow();
+setInterval(syncNow, 8000);
