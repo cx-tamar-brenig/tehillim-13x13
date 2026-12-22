@@ -6,7 +6,7 @@ export const SUPABASE_CONFIG = {
 };
 
 export const CHALLENGE_CONFIG = {
-  title: "אתגר תהילים 13×13",
+  title: "תהילים  פרק י''ג לזיווג הגון יעקב שלמה בן מאטל חנה רחל",
   dateRangeLabel: "23.12.2026 – 04.01.2027",
   footerDatesLabel: "23 בדצמבר 2026 עד 4 בינואר 2027",
   participants: [
