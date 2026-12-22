@@ -19,16 +19,31 @@ export function getMaxUnlockedDay() {
   const now = new Date();
   const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const startMidnight = new Date(DAY_DATES[0].getFullYear(), DAY_DATES[0].getMonth(), DAY_DATES[0].getDate());
-  const diff = Math.floor((todayMidnight - startMidnight) / (1000 * 60 * 60 * 24)) + 1;
-  return Math.max(1, Math.min(totalDays, diff));
+  const diffDays = Math.floor((todayMidnight - startMidnight) / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0) return 0;
+  return Math.min(totalDays, diffDays + 1);
 }
 
 export function isDayUnlocked(dayNum) {
-  return dayNum <= getMaxUnlockedDay();
+  const maxDay = getMaxUnlockedDay();
+  return maxDay >= 1 && dayNum <= maxDay;
 }
 
 export function getDefaultDay() {
-  return getMaxUnlockedDay();
+  return Math.max(1, getMaxUnlockedDay());
+}
+
+export function getDaysRemaining() {
+  const now = new Date();
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const endMidnight = new Date(
+    DAY_DATES[totalDays - 1].getFullYear(),
+    DAY_DATES[totalDays - 1].getMonth(),
+    DAY_DATES[totalDays - 1].getDate()
+  );
+  const diffDays = Math.ceil((endMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
+  return Math.max(0, Math.min(totalDays, diffDays));
 }
 
 export function isChecked(checkins, dayNum, name) {

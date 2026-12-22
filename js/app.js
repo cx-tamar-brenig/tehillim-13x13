@@ -31,6 +31,8 @@ const state = {
   checkins: loadLocalCache(),
 };
 
+let pendingWrites = 0;
+
 async function copyText(text, successMsg) {
   try {
     if (navigator.clipboard?.writeText) {
@@ -83,26 +85,36 @@ async function toggleParticipant(dayNum, name) {
   }
 
   const dayKey = `day_${dayNum}`;
-  const newVal = !isChecked(state.checkins, dayNum, name);
+  const prevVal = isChecked(state.checkins, dayNum, name);
+  const newVal = !prevVal;
 
   if (!state.checkins[dayKey]) state.checkins[dayKey] = {};
   state.checkins[dayKey][name] = newVal;
   saveLocalCache(state.checkins);
   renderAll();
 
+  pendingWrites++;
   try {
     await upsertCheckinToSupabase(dayNum, name, newVal);
     setSyncStatus(true, "מסונכרן עם Supabase");
   } catch (err) {
     console.error("Supabase write error:", err);
-    setSyncStatus(false, `נשמר מקומית (${err.message})`);
-    showToast("לא סונכרן לשרת — נשמר מקומית", "⚠️");
+    state.checkins[dayKey][name] = prevVal;
+    saveLocalCache(state.checkins);
+    renderAll();
+    setSyncStatus(false, `שגיאת שמירה (${err.message})`);
+    showToast("הביטול לא נשמר בשרת — הוחזר לסטטוס הקודם", "⚠️");
+  } finally {
+    pendingWrites = Math.max(0, pendingWrites - 1);
   }
 }
 
 async function syncNow() {
+  if (pendingWrites > 0) return;
+
   try {
     const remote = await fetchCheckinsFromSupabase();
+    if (pendingWrites > 0) return;
     state.checkins = remote;
     saveLocalCache(state.checkins);
     setSyncStatus(true, "מסונכרן עם Supabase");

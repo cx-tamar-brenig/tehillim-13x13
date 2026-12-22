@@ -4,6 +4,7 @@ import {
   formatFullDate,
   formatShortDate,
   getDayStats,
+  getDaysRemaining,
   getGrandTotalCheckins,
   getLeaderboardStats,
   getMaxUnlockedDay,
@@ -54,7 +55,7 @@ export function renderKPIs(checkins, selectedDay) {
   const pct = Math.round((count / participants.length) * 100);
   const grandTotal = getGrandTotalCheckins(checkins);
   const totalPsalms = grandTotal * 13;
-  const daysLeft = Math.max(0, totalDays - selectedDay);
+  const daysLeft = getDaysRemaining();
 
   document.getElementById("header-day-badge").textContent = `יום ${selectedDay} מתוך ${totalDays}`;
   document.getElementById("kpi-day-num").textContent = selectedDay;
@@ -99,6 +100,7 @@ function renderDayPills(checkins, selectedDay, onSelectDay) {
 
 export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
   const maxDay = getMaxUnlockedDay();
+  const dayUnlocked = isDayUnlocked(selectedDay);
   document.getElementById("selected-day-title").textContent = `יום ${selectedDay} מתוך ${totalDays}`;
   document.getElementById("selected-day-date").textContent = formatFullDate(DAY_DATES[selectedDay - 1]);
   document.getElementById("prev-day-btn").disabled = selectedDay <= 1;
@@ -119,10 +121,13 @@ export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
     const initial = name.charAt(0);
     const card = document.createElement("button");
     card.type = "button";
+    card.disabled = !dayUnlocked;
     card.className = `check-pop group flex items-center gap-3 p-3.5 rounded-2xl border-2 text-right transition-all ${
-      checked
-        ? "bg-emerald-50 border-emerald-500 shadow-sm"
-        : "bg-white border-slate-200 hover:border-gold-400 hover:bg-gold-100/20"
+      !dayUnlocked
+        ? "bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed"
+        : checked
+          ? "bg-emerald-50 border-emerald-500 shadow-sm"
+          : "bg-white border-slate-200 hover:border-gold-400 hover:bg-gold-100/20"
     }`;
     card.innerHTML = `
       <div class="w-11 h-11 rounded-xl flex items-center justify-center text-base font-black flex-shrink-0 transition ${
@@ -135,7 +140,7 @@ export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
       <div class="flex-1 min-w-0">
         <div class="font-bold text-base text-navy-900 truncate">${name}</div>
         <div class="text-[11px] font-semibold ${checked ? "text-emerald-700" : "text-slate-400"}">
-          ${checked ? "סימן V ✓" : "טרם דיווח"}
+          ${checked ? "סימן V ✓" : dayUnlocked ? "טרם דיווח" : "טרם נפתח"}
         </div>
       </div>
       <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0 ${
@@ -146,7 +151,9 @@ export function renderDaily(checkins, selectedDay, { onSelectDay, onToggle }) {
         ${checked ? "V" : ""}
       </div>
     `;
-    card.addEventListener("click", () => onToggle(selectedDay, name));
+    if (dayUnlocked) {
+      card.addEventListener("click", () => onToggle(selectedDay, name));
+    }
     grid.appendChild(card);
   });
 

@@ -19,6 +19,7 @@ export function saveLocalCache(data) {
 export async function fetchCheckinsFromSupabase() {
   const url = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.tableName}?select=day_num,participant_name,checked`;
   const res = await fetch(url, {
+    cache: "no-store",
     headers: {
       apikey: SUPABASE_CONFIG.anonKey,
       Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
@@ -43,6 +44,7 @@ export async function upsertCheckinToSupabase(dayNum, name, checked) {
   const url = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.tableName}?on_conflict=day_num,participant_name`;
   const res = await fetch(url, {
     method: "POST",
+    cache: "no-store",
     headers: {
       apikey: SUPABASE_CONFIG.anonKey,
       Authorization: `Bearer ${SUPABASE_CONFIG.anonKey}`,
