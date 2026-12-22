@@ -64,16 +64,13 @@ export function getLeaderboardStats(checkins) {
 export function buildDailySummaryText(checkins, dayNum) {
   const { reported, missing } = getDayStats(checkins, dayNum);
   const dt = DAY_DATES[dayNum - 1];
-  return (
-    `📊 *סיכום יום ${dayNum} מתוך ${totalDays} (${formatShortDate(dt)}) — ${title}*
-` +
-    `האם אמרתם את פרק י"ג בתהילים 13 פעמים?
-
-` +
-    `✅ דיווחו (${reported.length}/${participants.length}): ${reported.length ? reported.join(", ") : "עדיין אין"}
-` +
-    `⏳ חסרים (${missing.length}/${participants.length}): ${missing.length ? missing.join(", ") : "כולם דיווחו! 🎉"}`
-  );
+  return [
+    `📊 *סיכום יום ${dayNum} מתוך ${totalDays} (${formatShortDate(dt)}) — ${title}*`,
+    `האם אמרתם את פרק י"ג בתהילים 13 פעמים?`,
+    ``,
+    `✅ דיווחו (${reported.length}/${participants.length}): ${reported.length ? reported.join(", ") : "עדיין אין"}`,
+    `⏳ חסרים (${missing.length}/${participants.length}): ${missing.length ? missing.join(", ") : "כולם דיווחו! 🎉"}`,
+  ].join("\n");
 }
 
 export function buildFinalSummaryText(checkins) {
@@ -82,16 +79,12 @@ export function buildFinalSummaryText(checkins) {
     const badge = count === totalDays ? " 🏆 מושלם!" : "";
     return `• ${name}: ${count}/${totalDays} ימים${badge}`;
   });
-  return (
-    `🏁 *סיכום מסכם — ${title}*
-` +
-    `כל הכבוד לכל המשתתפים!
-
-` +
-    lines.join("
-") +
-    `
-
-בשורות טובות! ✨`
-  );
+  return [
+    `🏁 *סיכום מסכם — ${title}*`,
+    `כל הכבוד לכל המשתתפים!`,
+    ``,
+    lines.join("\n"),
+    ``,
+    `בשורות טובות! ✨`,
+  ].join("\n");
 }
