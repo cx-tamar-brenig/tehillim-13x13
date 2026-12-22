@@ -3,315 +3,428 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>תהילים 13×13 — דשבורד אתגר</title>
+  <title>אתגר תהילים 13×13 — דשבורד ניהול ומעקב</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Heebo & Frank Ruhl Libre for Psalms text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Heebo', 'sans-serif'],
+            serif: ['Frank Ruhl Libre', 'serif'],
+          },
+          colors: {
+            navy: {
+              800: '#162447',
+              900: '#0F1A34',
+              950: '#091022',
+            },
+            gold: {
+              100: '#FBF3DC',
+              200: '#F5E1A4',
+              400: '#E2B95B',
+              500: '#C99B3B',
+              600: '#A67C23',
+            },
+            cream: '#F8F6F1',
+            emerald: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --text: #182033;
-      --muted: #5c6880;
-      --border: #dfe4ee;
-      --accent: #1f5eff;
-      --accent-soft: #eaf0ff;
-      --ok-bg: #e7f7ed;
-      --ok-text: #166534;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --err-bg: #fee2e2;
-      --err-text: #991b1b;
-    }
-
-    * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px;
+      font-family: 'Heebo', sans-serif;
+      background-color: #F8F6F1;
+      color: #162447;
     }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
+    .psalm-font {
+      font-family: 'Frank Ruhl Libre', serif;
     }
-
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(15, 26, 52, 0.06), 0 2px 6px -1px rgba(15, 26, 52, 0.04);
     }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.6rem;
+    .check-pop {
+      animation: pop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
+    @keyframes pop {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
     }
-
-    .status-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
     }
-
-    .badge {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border: 1px solid transparent;
+    ::-webkit-scrollbar-track {
+      background: #F1EDE4;
+      border-radius: 9999px;
     }
-
-    .badge.synced { background: var(--ok-bg); color: var(--ok-text); }
-    .badge.local { background: var(--warn-bg); color: var(--warn-text); }
-    .badge.offline { background: #eef2f7; color: var(--muted); }
-    .badge.error { background: var(--err-bg); color: var(--err-text); }
-
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
+    ::-webkit-scrollbar-thumb {
+      background: #C9C2B2;
+      border-radius: 9999px;
     }
-
-    .toolbar-left, .toolbar-right {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8A08E;
     }
-
-    select, button {
-      font: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      background: #fff;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    button:hover { opacity: 0.92; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-    }
-
-    .stat-label { color: var(--muted); font-size: 0.85rem; }
-    .stat-value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
-
-    .table-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 920px;
-    }
-
-    th, td {
-      border-bottom: 1px solid var(--border);
-      border-left: 1px solid #eef1f6;
-      padding: 10px 8px;
-      text-align: center;
-      font-size: 0.9rem;
-    }
-
-    th {
-      background: #f9fafc;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      font-weight: 700;
-    }
-
-    th.name-col, td.name-col {
-      position: sticky;
-      right: 0;
-      background: var(--card);
-      z-index: 3;
-      text-align: right;
-      padding-right: 14px;
-      min-width: 130px;
-      font-weight: 600;
-    }
-
-    th.name-col { z-index: 4; background: #f9fafc; }
-
-    .check-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1.5px solid #cbd5e1;
-      background: #fff;
-      font-weight: 700;
-      font-size: 1rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.15s ease;
-    }
-
-    .check-btn.checked {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: #182033;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: all 0.2s ease;
-      z-index: 50;
-    }
-
-    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>תהילים 13×13</h1>
-        <p class="subtitle">דשבורד מעקב משותף — החל מ-23.12.2026</p>
-      </div>
-      <div class="status-group">
-        <span id="syncBadge" class="badge offline">ממתין לסנכרון</span>
-        <span id="lastSyncText" class="subtitle"></span>
-      </div>
-    </header>
+<body class="min-h-screen flex flex-col bg-cream text-navy-900">
 
-    <section class="stats">
-      <div class="stat-card">
-        <div class="stat-label">סה״כ סימונים</div>
-        <div id="totalChecks" class="stat-value">0 / 169</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">השלמה כללית</div>
-        <div id="completionPct" class="stat-value">0%</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">ימים שהושלמו במלואם</div>
-        <div id="completedDays" class="stat-value">0 / 13</div>
-      </div>
-    </section>
-
-    <div class="toolbar">
-      <div class="toolbar-left">
-        <label for="dayFilter">תצוגה:</label>
-        <select id="dayFilter">
-          <option value="all">כל 13 הימים</option>
-        </select>
-        <button id="refreshBtn" type="button">רענן עכשיו</button>
-      </div>
-      <div class="toolbar-right">
-        <button id="copySummaryBtn" class="primary" type="button">העתק סיכום ל-Chat</button>
-        <button id="clearLocalBtn" type="button">נקה מטמון מקומי</button>
-      </div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr id="headerRow">
-            <th class="name-col">משתתף</th>
-          </tr>
-        </thead>
-        <tbody id="matrixBody"></tbody>
-      </table>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div class="bg-navy-900 text-white border border-gold-400/40 px-6 py-3.5 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-3">
+      <span id="toast-icon" class="text-lg">✅</span>
+      <span id="toast-message">הועתק בהצלחה</span>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <!-- Psalm 13 Modal -->
+  <div id="psalm-modal" class="fixed inset-0 z-50 hidden bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-gold-200 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-navy-900 text-white px-7 py-5 flex items-center justify-between border-b-2 border-gold-500">
+        <div>
+          <h3 class="text-xl font-bold text-gold-200">תְּהִלִּים פֶּרֶק י״ג</h3>
+          <p class="text-xs text-slate-300 mt-0.5">אומרים 13 פעמים בכל יום במהלך האתגר</p>
+        </div>
+        <button id="close-psalm-btn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition text-lg font-bold" aria-label="סגור">✕</button>
+      </div>
+      <div class="p-8 overflow-y-auto bg-cream/60 text-navy-900 psalm-font text-2xl leading-[2.1] text-center space-y-2">
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">א</span> לַמְנַצֵּחַ מִזְמוֹר לְדָוִד.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ב</span> עַד־אָנָה יְהֹוָה תִּשְׁכָּחֵנִי נֶצַח עַד־אָנָה תַּסְתִּיר אֶת־פָּנֶיךָ מִמֶּנִּי.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ג</span> עַד־אָנָה אָשִׁית עֵצוֹת בְּנַפְשִׁי יָגוֹן בִּלְבָבִי יוֹמָם עַד־אָנָה יָרוּם אֹיְבִי עָלָי.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ד</span> הַבִּיטָה עֲנֵנִי יְהֹוָה אֱלֹהָי הָאִירָה עֵינַי פֶּן־אִישַׁן הַמָּוֶת.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ה</span> פֶּן־יֹאמַר אֹיְבִי יְכָלְתִּיו צָרַי יָגִילוּ כִּי אֶמּוֹט.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ו</span> וַאֲנִי בְּחַסְדְּךָ בָטַחְתִּי יָגֵל לִבִּי בִּישׁוּעָתֶךָ אָשִׁירָה לַיהֹוָה כִּי גָמַל עָלָי.</p>
+      </div>
+      <div class="bg-white px-7 py-4 border-t border-slate-200 flex items-center justify-between">
+        <span class="text-xs text-slate-500">יהי רצון שיתקבלו התפילות לרצון</span>
+        <button id="close-psalm-footer-btn" class="bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold px-5 py-2 rounded-xl transition">סגירה</button>
+      </div>
+    </div>
+  </div>
 
+  <!-- Top Desktop Hero Header -->
+  <header class="bg-navy-900 text-white border-b-4 border-gold-500 shadow-lg">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex flex-col items-center justify-center shadow-lg border border-gold-200/50">
+          <span class="text-xs font-extrabold leading-none">י״ג</span>
+          <span class="text-lg font-black leading-none mt-0.5">13×13</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="text-2xl lg:text-3xl font-extrabold tracking-tight text-white">אתגר תהילים 13×13</h1>
+            <span id="header-day-badge" class="bg-gold-500/20 border border-gold-400/50 text-gold-200 text-xs font-bold px-3 py-1 rounded-full">
+              יום 1 מתוך 13
+            </span>
+          </div>
+          <p class="text-sm text-slate-300 mt-1 flex items-center gap-3">
+            <span>23.12.2026 – 04.01.2027</span>
+            <span class="w-1 h-1 rounded-full bg-gold-400"></span>
+            <span class="text-gold-200 font-medium">"האם אמרתם את פרק י״ג בתהילים 13 פעמים?"</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Live Sync Status Pill -->
+        <div class="flex items-center gap-2 bg-navy-800/90 border border-white/10 px-4 py-2 rounded-xl text-xs font-medium text-slate-200">
+          <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="sync-text">מתחבר לסנכרון...</span>
+        </div>
+
+        <!-- Open Psalm 13 Button -->
+        <button id="open-psalm-btn" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm px-4 py-2.5 rounded-xl shadow transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>נוסח פרק י״ג</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Widescreen Container -->
+  <main class="max-w-[1440px] w-full mx-auto px-6 lg:px-10 py-6 space-y-6 flex-1">
+
+    <!-- KPI Statistics Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200/70 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500 mb-1">דיווחו היום (יום <span id="kpi-day-num">1</span>)</p>
+          <div class="flex items-baseline gap-1.5">
+            <span id="kpi-daily-count" class="text-3xl font-black text-navy-900">0</span>
+            <span class="text-sm font-bold text-slate-400">/ 13</span>
+          </div>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200/70 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500 mb-1">אחוז השלמה יומי</p>
+          <div class="flex items-baseline gap-1">
+            <span id="kpi-daily-pct" class="text-3xl font-black text-emerald-600">0%</span>
+          </div>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-navy-900/5 border border-navy-900/10 text-navy-900 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-gold-200/80 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-gold-600 mb-1">סך פרקי י״ג שנאמרו (×13)</p>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-total-psalms" class="text-3xl font-black text-navy-900">0</span>
+            <span class="text-xs font-semibold text-slate-400">מתוך 2,197</span>
+          </div>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-gold-100 border border-gold-200 text-gold-600 flex items-center justify-center text-xl">
+          ✨
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200/70 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-slate-500 mb-1">ימים שנותרו באתגר</p>
+          <div class="flex items-baseline gap-1.5">
+            <span id="kpi-days-left" class="text-3xl font-black text-navy-900">13</span>
+            <span class="text-xs font-semibold text-slate-400">ימים</span>
+          </div>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop Navigation Tabs -->
+    <nav class="flex flex-wrap items-center justify-between gap-4 bg-white rounded-2xl p-2 card-shadow border border-slate-200/70">
+      <div class="flex items-center gap-2">
+        <button data-tab="daily" class="tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition bg-navy-900 text-white shadow">
+          <span>📋</span><span>דיווח יומי וסיכום</span>
+        </button>
+        <button data-tab="matrix" class="tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+          <span>🗓️</span><span>טבלת מטריצה 13×13</span>
+        </button>
+        <button data-tab="leaderboard" class="tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+          <span>🏆</span><span>טבלת מובילים וסיכום סופי</span>
+        </button>
+      </div>
+
+      <div class="text-xs text-slate-500 px-3 hidden md:block">
+        לחיצה על שם מסמנת או מבטלת <strong class="text-emerald-600">V</strong> באופן מיידי לכל המשתתפים
+      </div>
+    </nav>
+
+    <!-- TAB 1: DAILY CHECK-IN -->
+    <section id="view-daily" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 space-y-5">
+        <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200/70">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <button id="prev-day-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-sm disabled:opacity-30 disabled:cursor-not-allowed transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              <span>יום קודם</span>
+            </button>
+
+            <div class="text-center">
+              <h2 id="selected-day-title" class="text-xl font-extrabold text-navy-900">יום 1 מתוך 13</h2>
+              <p id="selected-day-date" class="text-sm font-medium text-gold-600">יום רביעי, 23.12.2026</p>
+            </div>
+
+            <button id="next-day-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-sm disabled:opacity-30 disabled:cursor-not-allowed transition">
+              <span>יום הבא</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+
+          <div id="day-pills" class="grid gap-1.5" style="grid-template-columns: repeat(13, minmax(0, 1fr));"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200/70">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="text-lg font-extrabold text-navy-900">רשימת המשתתפים (13)</h3>
+              <p class="text-xs text-slate-500">לחצו על כל כרטיס לסימון או ביטול V ליום הנבחר</p>
+            </div>
+            <div class="w-48">
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-500">התקדמות יומית</span>
+                <span id="daily-bar-label" class="text-emerald-600">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="daily-progress-bar" class="h-full bg-gradient-to-l from-emerald-500 to-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="participants-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 space-y-5">
+        <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200/70 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-navy-900">סיכום והעתקה מהירה</h3>
+              <p class="text-xs text-slate-500">מוכן להדבקה ב-Google Chat</p>
+            </div>
+            <span class="text-2xl">💬</span>
+          </div>
+
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-extrabold text-emerald-700">✅ דיווחו היום</span>
+              <span id="reported-count-badge" class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+            </div>
+            <p id="reported-list" class="text-sm text-navy-900 leading-relaxed min-h-[1.75rem]">עדיין לא דיווחו היום</p>
+          </div>
+
+          <div class="bg-gold-100/60 border border-gold-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-extrabold text-gold-600">⏳ חסרים להיום</span>
+              <span id="missing-count-badge" class="bg-gold-500 text-navy-950 text-xs font-bold px-2.5 py-0.5 rounded-full">13</span>
+            </div>
+            <p id="missing-list" class="text-sm text-navy-900 leading-relaxed min-h-[1.75rem]"></p>
+          </div>
+
+          <button id="copy-summary-btn" class="w-full flex items-center justify-center gap-2.5 bg-navy-900 hover:bg-navy-800 active:scale-[0.98] text-white font-bold text-sm py-3.5 px-5 rounded-2xl shadow-md border border-gold-400/30 transition">
+            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>העתק סיכום ל-Google Chat</span>
+          </button>
+        </div>
+
+        <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-5 card-shadow border border-gold-500/30">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-gold-200 tracking-wide">פסוק יומי לחיזוק</span>
+            <span class="text-gold-400 text-sm">תהילים י״ג, ו׳</span>
+          </div>
+          <p class="psalm-font text-xl leading-relaxed text-center py-2 text-cream">
+            "וַאֲנִי בְּחַסְדְּךָ בָטַחְתִּי, יָגֵל לִבִּי בִּישׁוּעָתֶךָ, אָשִׁירָה לַיהֹוָה כִּי גָמַל עָלָי"
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TAB 2: FULL 13×13 MATRIX -->
+    <section id="view-matrix" class="hidden">
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200/70">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-navy-900">טבלת מטריצה מלאה — 13×13</h2>
+            <p class="text-xs text-slate-500 mt-0.5">כל תא ניתן ללחיצה ישירה לסימון או ביטול V · מעודכן בזמן אמת</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> דיווח
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+              <span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> טרם דיווח
+            </span>
+            <span class="text-xs font-bold text-navy-900 bg-gold-100 border border-gold-200 px-3.5 py-1.5 rounded-full">
+              סה״כ סימונים: <span id="matrix-total-checkins">0</span> / 169
+            </span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse">
+            <thead>
+              <tr id="matrix-head" class="border-b-2 border-slate-200 text-xs font-bold text-slate-600"></tr>
+            </thead>
+            <tbody id="matrix-body" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LEADERBOARD & FINAL SUMMARY -->
+    <section id="view-leaderboard" class="hidden space-y-6">
+      <div class="bg-gradient-to-l from-navy-900 via-navy-800 to-navy-900 text-white rounded-3xl p-8 shadow-xl border-b-4 border-gold-500 flex flex-wrap items-center justify-between gap-6">
+        <div>
+          <span class="inline-block bg-gold-500/20 border border-gold-400/40 text-gold-200 text-xs font-bold px-3 py-1 rounded-full mb-3">
+            סיכום מסכם · 23.12.2026 – 04.01.2027
+          </span>
+          <h2 class="text-3xl font-black mb-1">טבלת המובילים — אתגר תהילים 13×13</h2>
+          <p class="text-slate-300 text-sm">דירוג מצטבר ותגי הוקרה למשלימים את כל 13 הימים</p>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="text-center bg-white/10 backdrop-blur px-6 py-3 rounded-2xl border border-white/10">
+            <div id="lb-grand-total" class="text-3xl font-black text-gold-200">0 / 169</div>
+            <div class="text-xs text-slate-300 mt-0.5">סך דיווחים קבוצתי</div>
+          </div>
+          <button id="copy-final-summary-btn" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg transition">
+            <span>📋 העתק סיכום סופי ל-Google Chat</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-200/70">
+        <div id="leaderboard-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-[1440px] w-full mx-auto px-6 lg:px-10 py-5 text-center text-xs text-slate-500 border-t border-slate-200/60 mt-4">
+    אתגר תהילים 13×13 · 23 בדצמבר 2026 עד 4 בינואר 2027 · כל המשתתפים: אבא, אמא, חננאל, רות, מוטי, תמר, צבי, רבקה, יהודה, נעה, ציבי, מירי, שולמית
+  </footer>
+
+  <!-- App Logic & Supabase Live Sync -->
   <script>
     const SUPABASE_URL = "https://vwefpujgmrlzwhxtsnly.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_ftnR7Tip5Sa2R7ih8tV_VQ_-Ko3mMOE";
-    const STORAGE_KEY = "tehillim_13x13_state_v1";
-    const START_DATE = new Date(2026, 11, 23); // 23.12.2026
+    const TABLE_NAME = "tehillim_checkins";
+    const STORAGE_KEY = "tehillim_13x13_supabase_cache_v1";
 
     const PARTICIPANTS = [
       "אבא", "אמא", "חננאל", "רות", "מוטי", "תמר",
       "צבי", "רבקה", "יהודה", "נעה", "ציבי", "מירי", "שולמית"
     ];
+    const TOTAL_DAYS = 13;
+    const START_DATE_STR = "2026-12-23";
+    const HEBREW_DAYS = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
 
-    let currentState = {};
-    let selectedDay = "all";
+    const DAY_DATES = Array.from({ length: TOTAL_DAYS }, (_, i) => {
+      const [y, m, d] = START_DATE_STR.split("-").map(Number);
+      return new Date(y, m - 1, d + i);
+    });
 
-    function isSyncConfigured() {
-      return (
-        SUPABASE_URL.startsWith("https://") &&
-        !SUPABASE_URL.includes("YOUR_PROJECT") &&
-        SUPABASE_ANON_KEY.length > 20
-      );
+    function formatShortDate(dt) {
+      return `${String(dt.getDate()).padStart(2, "0")}.${String(dt.getMonth() + 1).padStart(2, "0")}`;
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+    function formatFullDate(dt) {
+      return `יום ${HEBREW_DAYS[dt.getDay()]}, ${String(dt.getDate()).padStart(2, "0")}.${String(dt.getMonth() + 1).padStart(2, "0")}.${dt.getFullYear()}`;
     }
 
-    function formatDayLabel(dayNum) {
-      const d = new Date(START_DATE);
-      d.setDate(START_DATE.getDate() + (dayNum - 1));
-      const dd = String(d.getDate()).padStart(2, "0");
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      return `יום ${dayNum} (${dd}.${mm})`;
+    function getDefaultDay() {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startMidnight = new Date(DAY_DATES[0].getFullYear(), DAY_DATES[0].getMonth(), DAY_DATES[0].getDate());
+      const diff = Math.floor((todayMidnight - startMidnight) / (1000 * 60 * 60 * 24)) + 1;
+      return Math.max(1, Math.min(TOTAL_DAYS, diff));
     }
 
-    function loadLocalState() {
+    let selectedDay = getDefaultDay();
+    let activeTab = "daily";
+    let checkins = {}; // { day_1: { "תמר": true } }
+
+    function loadLocalCache() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       } catch {
@@ -319,50 +432,96 @@
       }
     }
 
-    function saveLocalState(state) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveLocalCache(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {}
     }
 
-    function updateSyncBadge(mode, message = "") {
-      const badge = document.getElementById("syncBadge");
-      const text = document.getElementById("lastSyncText");
-      badge.className = `badge ${mode}`;
+    let toastTimer = null;
+    function showToast(msg, icon = "✅") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
 
-      const labels = {
-        synced: "מסונכרן עם Supabase",
-        local: "שמירה מקומית (לא מוגדר שרת)",
-        offline: "מצב אופליין",
-        error: "שגיאת סנכרון מול Supabase"
+    function copyText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "📋");
+      } catch {
+        showToast("לא הצלחנו להעתיק", "⚠️");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function setSyncStatus(connected, text) {
+      const dot = document.getElementById("sync-dot");
+      dot.className = `w-2.5 h-2.5 rounded-full ${connected ? "bg-emerald-400" : "bg-amber-400"}`;
+      document.getElementById("sync-text").textContent = text;
+    }
+
+    function isChecked(dayNum, name) {
+      return Boolean(checkins[`day_${dayNum}`]?.[name]);
+    }
+
+    function getDayStats(dayNum) {
+      return {
+        reported: PARTICIPANTS.filter(n => isChecked(dayNum, n)),
+        missing: PARTICIPANTS.filter(n => !isChecked(dayNum, n))
       };
-      badge.textContent = labels[mode] || mode;
-      text.textContent = message;
     }
 
-    async function fetchRemoteState() {
-      if (!isSyncConfigured()) return null;
+    function getParticipantTotal(name) {
+      let c = 0;
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        if (isChecked(d, name)) c++;
+      }
+      return c;
+    }
 
-      const url = `${SUPABASE_URL}/rest/v1/tehillim_checkins?select=day_num,participant_name,checked`;
+    function getGrandTotalCheckins() {
+      let c = 0;
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        PARTICIPANTS.forEach(n => {
+          if (isChecked(d, n)) c++;
+        });
+      }
+      return c;
+    }
+
+    async function fetchCheckinsFromSupabase() {
+      const url = `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=day_num,participant_name,checked`;
       const res = await fetch(url, {
         headers: {
           apikey: SUPABASE_ANON_KEY,
           Authorization: `Bearer ${SUPABASE_ANON_KEY}`
         }
       });
-      if (!res.ok) throw new Error(`Supabase read failed: ${res.status}`);
-
-      const rows = await res.json();
-      const state = {};
-      for (const row of rows) {
-        if (!state[row.day_num]) state[row.day_num] = {};
-        state[row.day_num][row.participant_name] = Boolean(row.checked);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
       }
-      return state;
+      const rows = await res.json();
+      const next = {};
+      for (const row of rows) {
+        const key = `day_${row.day_num}`;
+        if (!next[key]) next[key] = {};
+        next[key][row.participant_name] = Boolean(row.checked);
+      }
+      return next;
     }
 
-    async function upsertRemoteCheckin(dayNum, participantName, checked) {
-      if (!isSyncConfigured()) return;
-
-      const url = `${SUPABASE_URL}/rest/v1/tehillim_checkins?on_conflict=day_num,participant_name`;
+    async function upsertCheckinToSupabase(dayNum, name, checked) {
+      const url = `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?on_conflict=day_num,participant_name`;
       const res = await fetch(url, {
         method: "POST",
         headers: {
@@ -373,165 +532,319 @@
         },
         body: JSON.stringify([{
           day_num: dayNum,
-          participant_name: participantName,
+          participant_name: name,
           checked,
           updated_at: new Date().toISOString()
         }])
       });
-      if (!res.ok) throw new Error(`Supabase write failed: ${res.status}`);
-    }
-
-    function computeStats(state) {
-      const totalSlots = PARTICIPANTS.length * 13;
-      let totalChecks = 0;
-      let completedDays = 0;
-
-      for (let day = 1; day <= 13; day++) {
-        let dayCount = 0;
-        for (const name of PARTICIPANTS) {
-          if (state[day]?.[name]) {
-            totalChecks++;
-            dayCount++;
-          }
-        }
-        if (dayCount === PARTICIPANTS.length) completedDays++;
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
       }
-
-      const pct = Math.round((totalChecks / totalSlots) * 100);
-      document.getElementById("totalChecks").textContent = `${totalChecks} / ${totalSlots}`;
-      document.getElementById("completionPct").textContent = `${pct}%`;
-      document.getElementById("completedDays").textContent = `${completedDays} / 13`;
     }
 
-    function renderMatrix(state) {
-      const days = selectedDay === "all"
-        ? Array.from({ length: 13 }, (_, i) => i + 1)
-        : [Number(selectedDay)];
+    async function toggleParticipant(dayNum, name) {
+      const dayKey = `day_${dayNum}`;
+      const newVal = !isChecked(dayNum, name);
 
-      const headerRow = document.getElementById("headerRow");
-      headerRow.innerHTML = `<th class="name-col">משתתף</th>` +
-        days.map(d => `<th>${formatDayLabel(d)}</th>`).join("");
-
-      const tbody = document.getElementById("matrixBody");
-      tbody.innerHTML = PARTICIPANTS.map(name => {
-        const cells = days.map(day => {
-          const checked = Boolean(state[day]?.[name]);
-          return `
-            <td>
-              <button
-                type="button"
-                class="check-btn ${checked ? "checked" : ""}"
-                data-day="${day}"
-                data-name="${name}"
-                aria-pressed="${checked}"
-                title="${name} — ${formatDayLabel(day)}"
-              >${checked ? "✓" : ""}</button>
-            </td>
-          `;
-        }).join("");
-
-        return `<tr><td class="name-col">${name}</td>${cells}</tr>`;
-      }).join("");
-
-      computeStats(state);
-    }
-
-    async function handleToggle(dayNum, participantName) {
-      const next = !Boolean(currentState[dayNum]?.[participantName]);
-      if (!currentState[dayNum]) currentState[dayNum] = {};
-      currentState[dayNum][participantName] = next;
-
-      saveLocalState(currentState);
-      renderMatrix(currentState);
+      if (!checkins[dayKey]) checkins[dayKey] = {};
+      checkins[dayKey][name] = newVal;
+      saveLocalCache(checkins);
+      renderAll();
 
       try {
-        await upsertRemoteCheckin(dayNum, participantName, next);
-        const now = new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        updateSyncBadge("synced", `עודכן ב-${now}`);
+        await upsertCheckinToSupabase(dayNum, name, newVal);
+        setSyncStatus(true, "מסונכרן עם Supabase");
       } catch (err) {
-        console.error(err);
-        updateSyncBadge("error", "נשמר מקומית בלבד");
-        showToast("לא הצלחתי לסנכרן לשרת — נשמר מקומית");
+        console.error("Supabase write error:", err);
+        setSyncStatus(false, `נשמר מקומית (${err.message})`);
+        showToast("לא סונכרן לשרת — נשמר מקומית", "⚠️");
       }
     }
 
-    async function syncFromServer() {
-      if (!isSyncConfigured()) {
-        updateSyncBadge("local");
-        return;
-      }
+    async function syncNow() {
       try {
-        const remote = await fetchRemoteState();
-        if (remote) {
-          currentState = remote;
-          saveLocalState(currentState);
-          renderMatrix(currentState);
-          const now = new Date().toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          updateSyncBadge("synced", `עודכן ב-${now}`);
-        }
+        const remote = await fetchCheckinsFromSupabase();
+        checkins = remote;
+        saveLocalCache(checkins);
+        setSyncStatus(true, "מסונכרן עם Supabase");
+        renderAll();
       } catch (err) {
-        console.error(err);
-        updateSyncBadge("error", "מציג נתונים מקומיים");
+        console.error("Supabase read error:", err);
+        setSyncStatus(false, `שגיאת סנכרון (${err.message})`);
       }
     }
 
-    function initFilter() {
-      const select = document.getElementById("dayFilter");
-      for (let d = 1; d <= 13; d++) {
-        const opt = document.createElement("option");
-        opt.value = String(d);
-        opt.textContent = formatDayLabel(d);
-        select.appendChild(opt);
+    function buildDailySummaryText(dayNum) {
+      const { reported, missing } = getDayStats(dayNum);
+      const dt = DAY_DATES[dayNum - 1];
+      return (
+        `📊 *סיכום יום ${dayNum} מתוך ${TOTAL_DAYS} (${formatShortDate(dt)}) — אתגר תהילים 13×13*\n` +
+        `האם אמרתם את פרק י"ג בתהילים 13 פעמים?\n\n` +
+        `✅ דיווחו (${reported.length}/13): ${reported.length ? reported.join(", ") : "עדיין אין"}\n` +
+        `⏳ חסרים (${missing.length}/13): ${missing.length ? missing.join(", ") : "כולם דיווחו! 🎉"}`
+      );
+    }
+
+    function buildFinalSummaryText() {
+      const lines = PARTICIPANTS.map(name => {
+        const count = getParticipantTotal(name);
+        const badge = count === TOTAL_DAYS ? " 🏆 מושלם!" : "";
+        return `• ${name}: ${count}/${TOTAL_DAYS} ימים${badge}`;
+      });
+      return (
+        `🏁 *סיכום מסכם — אתגר תהילים 13×13*\n` +
+        `כל הכבוד לכל המשתתפים!\n\n` +
+        lines.join("\n") +
+        `\n\nבשורות טובות! ✨`
+      );
+    }
+
+    function renderKPIs() {
+      const { reported } = getDayStats(selectedDay);
+      const count = reported.length;
+      const pct = Math.round((count / PARTICIPANTS.length) * 100);
+      const grandTotal = getGrandTotalCheckins();
+      const totalPsalms = grandTotal * 13;
+      const daysLeft = Math.max(0, TOTAL_DAYS - selectedDay);
+
+      document.getElementById("header-day-badge").textContent = `יום ${selectedDay} מתוך ${TOTAL_DAYS}`;
+      document.getElementById("kpi-day-num").textContent = selectedDay;
+      document.getElementById("kpi-daily-count").textContent = count;
+      document.getElementById("kpi-daily-pct").textContent = `${pct}%`;
+      document.getElementById("kpi-total-psalms").textContent = totalPsalms.toLocaleString("he-IL");
+      document.getElementById("kpi-days-left").textContent = daysLeft;
+    }
+
+    function renderDayPills() {
+      const container = document.getElementById("day-pills");
+      container.innerHTML = "";
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        const { reported } = getDayStats(d);
+        const active = d === selectedDay;
+        const allDone = reported.length === PARTICIPANTS.length;
+        const btn = document.createElement("button");
+        btn.className = `py-2 px-1 rounded-xl text-center border transition ${
+          active
+            ? "bg-navy-900 text-white border-navy-900 shadow"
+            : allDone
+              ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+              : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
+        }`;
+        btn.innerHTML = `
+          <div class="text-xs font-extrabold leading-none">${d}</div>
+          <div class="text-[10px] mt-1 ${active ? "text-gold-200" : "text-slate-400"}">${reported.length}/13</div>
+        `;
+        btn.addEventListener("click", () => {
+          selectedDay = d;
+          renderAll();
+        });
+        container.appendChild(btn);
       }
-      select.addEventListener("change", () => {
-        selectedDay = select.value;
-        renderMatrix(currentState);
+    }
+
+    function renderDaily() {
+      document.getElementById("selected-day-title").textContent = `יום ${selectedDay} מתוך ${TOTAL_DAYS}`;
+      document.getElementById("selected-day-date").textContent = formatFullDate(DAY_DATES[selectedDay - 1]);
+      document.getElementById("prev-day-btn").disabled = selectedDay <= 1;
+      document.getElementById("next-day-btn").disabled = selectedDay >= TOTAL_DAYS;
+
+      renderDayPills();
+
+      const { reported, missing } = getDayStats(selectedDay);
+      const pct = Math.round((reported.length / PARTICIPANTS.length) * 100);
+      document.getElementById("daily-bar-label").textContent = `${pct}%`;
+      document.getElementById("daily-progress-bar").style.width = `${pct}%`;
+
+      const grid = document.getElementById("participants-grid");
+      grid.innerHTML = "";
+      PARTICIPANTS.forEach(name => {
+        const checked = isChecked(selectedDay, name);
+        const initial = name.charAt(0);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `check-pop group flex items-center gap-3 p-3.5 rounded-2xl border-2 text-right transition-all ${
+          checked
+            ? "bg-emerald-50 border-emerald-500 shadow-sm"
+            : "bg-white border-slate-200 hover:border-gold-400 hover:bg-gold-100/20"
+        }`;
+        card.innerHTML = `
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center text-base font-black flex-shrink-0 transition ${
+            checked
+              ? "bg-emerald-500 text-white"
+              : "bg-navy-900/5 text-navy-900 group-hover:bg-gold-100 group-hover:text-gold-600"
+          }">
+            ${initial}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-base text-navy-900 truncate">${name}</div>
+            <div class="text-[11px] font-semibold ${checked ? "text-emerald-700" : "text-slate-400"}">
+              ${checked ? "סימן V ✓" : "טרם דיווח"}
+            </div>
+          </div>
+          <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0 ${
+            checked
+              ? "bg-emerald-600 text-white"
+              : "bg-slate-100 text-slate-300 border border-slate-200"
+          }">
+            ${checked ? "V" : ""}
+          </div>
+        `;
+        card.addEventListener("click", () => toggleParticipant(selectedDay, name));
+        grid.appendChild(card);
+      });
+
+      document.getElementById("reported-count-badge").textContent = reported.length;
+      document.getElementById("missing-count-badge").textContent = missing.length;
+      document.getElementById("reported-list").textContent = reported.length ? reported.join(", ") : "עדיין לא דיווחו היום";
+      document.getElementById("missing-list").textContent = missing.length ? missing.join(", ") : "כולם דיווחו היום! 🎉";
+    }
+
+    function renderMatrix() {
+      const thead = document.getElementById("matrix-head");
+      const tbody = document.getElementById("matrix-body");
+
+      let headHtml = `<th class="py-3 px-3 text-right font-extrabold text-navy-900 min-w-[110px]">משתתף</th>`;
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        const isCurrent = d === selectedDay;
+        headHtml += `<th class="py-2.5 px-1 text-center ${isCurrent ? "bg-gold-100/70 rounded-t-xl" : ""}">
+          <div class="text-xs font-extrabold ${isCurrent ? "text-navy-900" : "text-slate-700"}">${d}</div>
+          <div class="text-[10px] font-normal text-slate-400">${formatShortDate(DAY_DATES[d - 1])}</div>
+        </th>`;
+      }
+      headHtml += `<th class="py-3 px-3 text-center font-extrabold text-navy-900 min-w-[120px]">סה״כ / התקדמות</th>`;
+      thead.innerHTML = headHtml;
+
+      tbody.innerHTML = "";
+      let totalAll = 0;
+
+      PARTICIPANTS.forEach(name => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50/80 transition";
+
+        const nameTd = document.createElement("td");
+        nameTd.className = "py-2.5 px-3 font-bold text-navy-900";
+        nameTd.textContent = name;
+        tr.appendChild(nameTd);
+
+        let rowTotal = 0;
+        for (let d = 1; d <= TOTAL_DAYS; d++) {
+          const checked = isChecked(d, name);
+          if (checked) rowTotal++;
+          const isCurrent = d === selectedDay;
+          const td = document.createElement("td");
+          td.className = `py-2 px-1 text-center ${isCurrent ? "bg-gold-100/30" : ""}`;
+          const btn = document.createElement("button");
+          btn.className = `w-8 h-8 mx-auto rounded-lg flex items-center justify-center text-xs font-black transition ${
+            checked
+              ? "bg-emerald-500 text-white shadow-sm hover:bg-emerald-600"
+              : "bg-slate-100 text-slate-300 hover:bg-gold-100 hover:text-gold-600"
+          }`;
+          btn.textContent = checked ? "V" : "·";
+          btn.title = `${name} - יום ${d} (${formatShortDate(DAY_DATES[d - 1])})`;
+          btn.addEventListener("click", () => toggleParticipant(d, name));
+          td.appendChild(btn);
+          tr.appendChild(td);
+        }
+
+        totalAll += rowTotal;
+        const pct = Math.round((rowTotal / TOTAL_DAYS) * 100);
+        const totalTd = document.createElement("td");
+        totalTd.className = "py-2.5 px-3";
+        totalTd.innerHTML = `
+          <div class="flex items-center gap-2 justify-center">
+            <div class="w-16 h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${rowTotal === TOTAL_DAYS ? "bg-gold-500" : "bg-emerald-500"} rounded-full" style="width:${pct}%"></div>
+            </div>
+            <span class="text-xs font-extrabold ${rowTotal === TOTAL_DAYS ? "text-gold-600" : "text-navy-900"} w-10 text-left">${rowTotal}/${TOTAL_DAYS}</span>
+          </div>
+        `;
+        tr.appendChild(totalTd);
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("matrix-total-checkins").textContent = totalAll;
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById("leaderboard-list");
+      container.innerHTML = "";
+
+      const stats = PARTICIPANTS.map(name => ({
+        name,
+        total: getParticipantTotal(name)
+      })).sort((a, b) => b.total - a.total);
+
+      const grandTotal = stats.reduce((s, x) => s + x.total, 0);
+      document.getElementById("lb-grand-total").textContent = `${grandTotal} / ${PARTICIPANTS.length * TOTAL_DAYS}`;
+
+      stats.forEach((item, idx) => {
+        const pct = Math.round((item.total / TOTAL_DAYS) * 100);
+        const isPerfect = item.total === TOTAL_DAYS;
+        const medal = idx === 0 && item.total > 0 ? "🥇" : idx === 1 && item.total > 0 ? "🥈" : idx === 2 && item.total > 0 ? "🥉" : `#${idx + 1}`;
+
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-2xl border transition ${
+          isPerfect
+            ? "bg-gold-100/50 border-gold-400 shadow-sm"
+            : "bg-slate-50/70 border-slate-200/80"
+        }`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-sm font-black text-navy-900">${medal}</span>
+              <span class="text-base font-extrabold text-navy-900">${item.name}</span>
+              ${isPerfect ? `<span class="text-xs font-bold bg-gold-400 text-navy-950 px-2.5 py-0.5 rounded-full">השלים 13/13!</span>` : ""}
+            </div>
+            <div class="text-left">
+              <span class="text-sm font-black text-navy-900">${item.total} / ${TOTAL_DAYS}</span>
+              <span class="text-xs text-slate-400 mr-1">(${item.total * 13} פרקים)</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-slate-200/70">
+            <div class="h-full ${isPerfect ? "bg-gradient-to-l from-gold-400 to-gold-600" : "bg-gradient-to-l from-emerald-500 to-emerald-600"} rounded-full transition-all duration-500" style="width:${pct}%"></div>
+          </div>
+        `;
+        container.appendChild(card);
       });
     }
 
-    function initEvents() {
-      document.getElementById("matrixBody").addEventListener("click", (e) => {
-        const btn = e.target.closest(".check-btn");
-        if (!btn) return;
-        handleToggle(Number(btn.dataset.day), btn.dataset.name);
-      });
-
-      document.getElementById("refreshBtn").addEventListener("click", async () => {
-        await syncFromServer();
-        showToast("הנתונים רועננו");
-      });
-
-      document.getElementById("clearLocalBtn").addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEY);
-        currentState = {};
-        renderMatrix(currentState);
-        showToast("המטמון המקומי נוקה");
-      });
-
-      document.getElementById("copySummaryBtn").addEventListener("click", async () => {
-        const lines = ["*סיכום אתגר תהילים 13×13*"];
-        for (let d = 1; d <= 13; d++) {
-          const done = PARTICIPANTS.filter(p => currentState[d]?.[p]);
-          if (done.length > 0) {
-            lines.push(`• ${formatDayLabel(d)}: ${done.length}/${PARTICIPANTS.length} (${done.join(", ")})`);
-          }
-        }
-        lines.push(`קישור: ${location.href}`);
-        try {
-          await navigator.clipboard.writeText(lines.join("\n"));
-          showToast("הסיכום הועתק ללוח");
-        } catch {
-          showToast("לא הצלחתי להעתיק אוטומטית");
-        }
-      });
+    function renderAll() {
+      renderKPIs();
+      renderDaily();
+      renderMatrix();
+      renderLeaderboard();
     }
 
-    initFilter();
-    initEvents();
-    currentState = loadLocalState();
-    renderMatrix(currentState);
-    syncFromServer();
-    setInterval(syncFromServer, 8000);
-  </script>
-</body>
-</html>
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.className = "tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100";
+        });
+        btn.className = "tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition bg-navy-900 text-white shadow";
+
+        document.getElementById("view-daily").classList.toggle("hidden", activeTab !== "daily");
+        document.getElementById("view-matrix").classList.toggle("hidden", activeTab !== "matrix");
+        document.getElementById("view-leaderboard").classList.toggle("hidden", activeTab !== "leaderboard");
+      });
+    });
+
+    document.getElementById("prev-day-btn").addEventListener("click", () => {
+      if (selectedDay > 1) { selectedDay--; renderAll(); }
+    });
+    document.getElementById("next-day-btn").addEventListener("click", () => {
+      if (selectedDay < TOTAL_DAYS) { selectedDay++; renderAll(); }
+    });
+
+    document.getElementById("copy-summary-btn").addEventListener("click", () => {
+      copyText(buildDailySummaryText(selectedDay), "סיכום היום הועתק! מוכן להדבקה ב-Google Chat");
+    });
+    document.getElementById("copy-final-summary-btn").addEventListener("click", () => {
+      copyText(buildFinalSummaryText(), "הסיכום הסופי הועתק! מוכן להדבקה ב-Google Chat");
+    });
+
+    const psalmModal = document.getElementById("psalm-modal");
+    document.getElementById("open-psalm-btn").addEventListener("click", () => psalmModal.classList.remove("hidden"));
+    document.getElementById("close-psalm-btn").addEventListener("click", () => psalmModal.classList.add("hidden"));
+    document.getElementById("close-psalm-footer-btn").addEventListener("click", () => psalmModal.classList.add("hidden"));
+    psalmModal.addEventListener("click",
