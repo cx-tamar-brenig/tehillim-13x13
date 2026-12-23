@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +8,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -28,61 +31,66 @@
   </script>
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
+
 <body class="min-h-screen flex flex-col bg-cream text-navy-900">
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
-    <div class="bg-navy-900 text-white border border-gold-400/40 px-6 py-3.5 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-3">
+    <div
+      class="bg-navy-900 text-white border border-gold-400/40 px-6 py-3.5 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-3">
       <span id="toast-icon" class="text-lg">✅</span>
       <span id="toast-message">הועתק בהצלחה</span>
     </div>
   </div>
 
   <!-- Psalm 13 Modal -->
-  <div id="psalm-modal" class="fixed inset-0 z-50 hidden bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white border-2 border-gold-200 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+  <div id="psalm-modal"
+    class="fixed inset-0 z-50 hidden bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      class="bg-white border-2 border-gold-200 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       <div class="bg-navy-900 text-white px-7 py-5 flex items-center justify-between border-b-2 border-gold-500">
         <div>
           <h3 class="text-xl font-bold text-gold-200">תְּהִלִּים פֶּרֶק י״ג</h3>
           <p class="text-xs text-slate-300 mt-0.5">אומרים 13 פעמים בכל יום במהלך האתגר</p>
         </div>
-        <button id="close-psalm-btn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition text-lg font-bold" aria-label="סגור">✕</button>
+        <button id="close-psalm-btn"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition text-lg font-bold"
+          aria-label="סגור">✕</button>
       </div>
-      <div class="p-8 overflow-y-auto bg-cream/60 text-navy-900 psalm-font text-2xl leading-[2.1] text-center space-y-2">
+      <div
+        class="p-8 overflow-y-auto bg-cream/60 text-navy-900 psalm-font text-2xl leading-[2.1] text-center space-y-2">
         <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">א</span> לַמְנַצֵּחַ מִזְמוֹר לְדָוִד.</p>
-        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ב</span> עַד־אָנָה יְהֹוָה תִּשְׁכָּחֵנִי נֶצַח עַד־אָנָה תַּסְתִּיר אֶת־פָּנֶיךָ מִמֶּנִּי.</p>
-        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ג</span> עַד־אָנָה אָשִׁית עֵצוֹת בְּנַפְשִׁי יָגוֹן בִּלְבָבִי יוֹמָם עַד־אָנָה יָרוּם אֹיְבִי עָלָי.</p>
-        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ד</span> הַבִּיטָה עֲנֵנִי יְהֹוָה אֱלֹהָי הָאִירָה עֵינַי פֶּן־אִישַׁן הַמָּוֶת.</p>
-        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ה</span> פֶּן־יֹאמַר אֹיְבִי יְכָלְתִּיו צָרַי יָגִילוּ כִּי אֶמּוֹט.</p>
-        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ו</span> וַאֲנִי בְּחַסְדְּךָ בָטַחְתִּי יָגֵל לִבִּי בִּישׁוּעָתֶךָ אָשִׁירָה לַיהֹוָה כִּי גָמַל עָלָי.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ב</span> עַד־אָנָה יְהֹוָה תִּשְׁכָּחֵנִי נֶצַח
+          עַד־אָנָה תַּסְתִּיר אֶת־פָּנֶיךָ מִמֶּנִּי.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ג</span> עַד־אָנָה אָשִׁית עֵצוֹת בְּנַפְשִׁי
+          יָגוֹן בִּלְבָבִי יוֹמָם עַד־אָנָה יָרוּם אֹיְבִי עָלָי.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ד</span> הַבִּיטָה עֲנֵנִי יְהֹוָה אֱלֹהָי
+          הָאִירָה עֵינַי פֶּן־אִישַׁן הַמָּוֶת.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ה</span> פֶּן־יֹאמַר אֹיְבִי יְכָלְתִּיו צָרַי
+          יָגִילוּ כִּי אֶמּוֹט.</p>
+        <p><span class="text-gold-600 text-lg font-sans font-bold ml-1">ו</span> וַאֲנִי בְּחַסְדְּךָ בָטַחְתִּי יָגֵל
+          לִבִּי בִּישׁוּעָתֶךָ אָשִׁירָה לַיהֹוָה כִּי גָמַל עָלָי.</p>
       </div>
       <div class="bg-white px-7 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2.5">
-          <button
-            id="psalm-count-btn"
-            type="button"
-            class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 text-sm font-extrabold px-4 py-2 rounded-xl shadow transition"
-          >
+          <button id="psalm-count-btn" type="button"
+            class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 text-sm font-extrabold px-4 py-2 rounded-xl shadow transition">
             <span>ספרתי +1</span>
-            <span id="psalm-count-badge" class="bg-navy-900 text-gold-200 text-xs font-black px-2.5 py-0.5 rounded-full">0 / 13</span>
+            <span id="psalm-count-badge"
+              class="bg-navy-900 text-gold-200 text-xs font-black px-2.5 py-0.5 rounded-full">0 / 13</span>
           </button>
-          <button
-            id="psalm-mark-v-btn"
-            type="button"
-            class="hidden inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition"
-          >
+          <button id="psalm-mark-v-btn" type="button"
+            class="hidden inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow transition">
             <span>✓</span>
             <span>סמן V להיום</span>
           </button>
-          <button
-            id="psalm-reset-btn"
-            type="button"
-            class="text-xs font-bold text-slate-500 hover:text-navy-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition"
-          >
+          <button id="psalm-reset-btn" type="button"
+            class="text-xs font-bold text-slate-500 hover:text-navy-900 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition">
             איפוס
           </button>
         </div>
-        <button id="close-psalm-footer-btn" class="bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold px-5 py-2 rounded-xl transition">סגירה</button>
+        <button id="close-psalm-footer-btn"
+          class="bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold px-5 py-2 rounded-xl transition">סגירה</button>
       </div>
     </div>
   </div>
@@ -91,7 +99,8 @@
   <header class="bg-navy-900 text-white border-b-4 border-gold-500 shadow-lg">
     <div class="max-w-[1440px] mx-auto px-6 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex flex-col items-center justify-center shadow-lg border border-gold-200/50">
+        <div
+          class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 flex flex-col items-center justify-center shadow-lg border border-gold-200/50">
           <span class="text-xs font-extrabold leading-none">י״ג</span>
           <span class="text-lg font-black leading-none mt-0.5">13×13</span>
         </div>
@@ -111,16 +120,23 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
-        <label class="flex items-center gap-2 bg-navy-800/90 border border-white/10 px-3 py-2 rounded-xl text-xs font-medium text-slate-200">
-          <span class="text-gold-200 font-bold">מי אני:</span>
-          <select id="current-actor-select" class="bg-navy-900 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-gold-400"></select>
-        </label>
-        <div class="flex items-center gap-2 bg-navy-800/90 border border-white/10 px-4 py-2 rounded-xl text-xs font-medium text-slate-200">
+        <div
+          class="flex items-center gap-2 bg-navy-800/90 border border-white/10 px-4 py-2 rounded-xl text-xs font-medium text-slate-200">
           <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="sync-text">מתחבר לסנכרון...</span>
         </div>
-        <button id="open-psalm-btn" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm px-4 py-2.5 rounded-xl shadow transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <label
+          class="flex items-center gap-2 bg-navy-800/90 border border-white/10 px-3 py-2 rounded-xl text-xs font-medium text-slate-200">
+          <span class="text-gold-200 font-bold">מי אני:</span>
+          <select id="current-actor-select"
+            class="bg-navy-900 text-white border border-white/15 rounded-lg px-2 py-1 text-xs font-bold focus:outline-none focus:border-gold-400"></select>
+        </label>
+        <button id="open-psalm-btn"
+          class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm px-4 py-2.5 rounded-xl shadow transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
           <span>נוסח פרק י״ג</span>
         </button>
       </div>
@@ -138,8 +154,11 @@
             <span class="text-sm font-bold text-slate-400">/ 13</span>
           </div>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <div
+          class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
         </div>
       </div>
 
@@ -148,8 +167,12 @@
           <p class="text-xs font-bold text-slate-500 mb-1">אחוז השלמה יומי</p>
           <span id="kpi-daily-pct" class="text-3xl font-black text-emerald-600">0%</span>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-navy-900/5 border border-navy-900/10 text-navy-900 flex items-center justify-center">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+        <div
+          class="w-12 h-12 rounded-2xl bg-navy-900/5 border border-navy-900/10 text-navy-900 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+          </svg>
         </div>
       </div>
 
@@ -161,7 +184,9 @@
             <span class="text-xs font-semibold text-slate-400">מתוך 2,197</span>
           </div>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-gold-100 border border-gold-200 text-gold-600 flex items-center justify-center text-xl">✨</div>
+        <div
+          class="w-12 h-12 rounded-2xl bg-gold-100 border border-gold-200 text-gold-600 flex items-center justify-center text-xl">
+          ✨</div>
       </div>
 
       <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200/70 flex items-center justify-between">
@@ -172,22 +197,30 @@
             <span class="text-xs font-semibold text-slate-400">ימים</span>
           </div>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <div
+          class="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
         </div>
       </div>
     </section>
 
     <!-- Desktop Navigation Tabs -->
-    <nav class="flex flex-wrap items-center justify-between gap-4 bg-white rounded-2xl p-2 card-shadow border border-slate-200/70">
+    <nav
+      class="flex flex-wrap items-center justify-between gap-4 bg-white rounded-2xl p-2 card-shadow border border-slate-200/70">
       <div class="flex items-center gap-2">
-        <button data-tab="daily" class="tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition bg-navy-900 text-white shadow">
+        <button data-tab="daily"
+          class="tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition bg-navy-900 text-white shadow">
           <span>📋</span><span>דיווח יומי וסיכום</span>
         </button>
-        <button data-tab="matrix" class="tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+        <button data-tab="matrix"
+          class="tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
           <span>🗓️</span><span>טבלת מטריצה 13×13</span>
         </button>
-        <button data-tab="leaderboard" class="tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+        <button data-tab="leaderboard"
+          class="tab-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
           <span>🏆</span><span>טבלת מובילים וסיכום סופי</span>
         </button>
       </div>
@@ -201,17 +234,23 @@
       <div class="lg:col-span-8 space-y-5">
         <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-200/70">
           <div class="flex items-center justify-between gap-4 mb-4">
-            <button id="prev-day-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-sm disabled:opacity-30 disabled:cursor-not-allowed transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <button id="prev-day-btn"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-sm disabled:opacity-30 disabled:cursor-not-allowed transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
               <span>יום קודם</span>
             </button>
             <div class="text-center">
               <h2 id="selected-day-title" class="text-xl font-extrabold text-navy-900">יום 1 מתוך 13</h2>
               <p id="selected-day-date" class="text-sm font-medium text-gold-600">יום רביעי, 23.12.2026</p>
             </div>
-            <button id="next-day-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-sm disabled:opacity-30 disabled:cursor-not-allowed transition">
+            <button id="next-day-btn"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-sm disabled:opacity-30 disabled:cursor-not-allowed transition">
               <span>יום הבא</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
             </button>
           </div>
           <div id="day-pills" class="grid gap-1.5" style="grid-template-columns: repeat(13, minmax(0, 1fr));"></div>
@@ -229,7 +268,9 @@
                 <span id="daily-bar-label" class="text-emerald-600">0%</span>
               </div>
               <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                <div id="daily-progress-bar" class="h-full bg-gradient-to-l from-emerald-500 to-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                <div id="daily-progress-bar"
+                  class="h-full bg-gradient-to-l from-emerald-500 to-emerald-600 rounded-full transition-all duration-300"
+                  style="width: 0%;"></div>
               </div>
             </div>
           </div>
@@ -249,24 +290,31 @@
           <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
               <span class="text-sm font-extrabold text-emerald-700">✅ דיווחו היום</span>
-              <span id="reported-count-badge" class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+              <span id="reported-count-badge"
+                class="bg-emerald-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
             </div>
             <p id="reported-list" class="text-sm text-navy-900 leading-relaxed min-h-[1.75rem]">עדיין לא דיווחו היום</p>
           </div>
           <div class="bg-gold-100/60 border border-gold-200 rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
               <span class="text-sm font-extrabold text-gold-600">⏳ חסרים להיום</span>
-              <span id="missing-count-badge" class="bg-gold-500 text-navy-950 text-xs font-bold px-2.5 py-0.5 rounded-full">13</span>
+              <span id="missing-count-badge"
+                class="bg-gold-500 text-navy-950 text-xs font-bold px-2.5 py-0.5 rounded-full">13</span>
             </div>
             <p id="missing-list" class="text-sm text-navy-900 leading-relaxed min-h-[1.75rem]"></p>
           </div>
-          <button id="copy-summary-btn" class="w-full flex items-center justify-center gap-2.5 bg-navy-900 hover:bg-navy-800 active:scale-[0.98] text-white font-bold text-sm py-3.5 px-5 rounded-2xl shadow-md border border-gold-400/30 transition">
-            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <button id="copy-summary-btn"
+            class="w-full flex items-center justify-center gap-2.5 bg-navy-900 hover:bg-navy-800 active:scale-[0.98] text-white font-bold text-sm py-3.5 px-5 rounded-2xl shadow-md border border-gold-400/30 transition">
+            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
             <span>העתק סיכום ל-Google Chat</span>
           </button>
         </div>
 
-        <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-5 card-shadow border border-gold-500/30">
+        <div
+          class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl p-5 card-shadow border border-gold-500/30">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-gold-200 tracking-wide">פסוק יומי לחיזוק</span>
             <span class="text-gold-400 text-sm">תהילים י״ג, ו׳</span>
@@ -287,10 +335,12 @@
             <p class="text-xs text-slate-500 mt-0.5">כל תא ניתן ללחיצה ישירה לסימון או ביטול V · מעודכן בזמן אמת</p>
           </div>
           <div class="flex items-center gap-3">
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+            <span
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
               <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> דיווח
             </span>
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
+            <span
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full">
               <span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> טרם דיווח
             </span>
             <span class="text-xs font-bold text-navy-900 bg-gold-100 border border-gold-200 px-3.5 py-1.5 rounded-full">
@@ -300,7 +350,9 @@
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-right border-collapse">
-            <thead><tr id="matrix-head" class="border-b-2 border-slate-200 text-xs font-bold text-slate-600"></tr></thead>
+            <thead>
+              <tr id="matrix-head" class="border-b-2 border-slate-200 text-xs font-bold text-slate-600"></tr>
+            </thead>
             <tbody id="matrix-body" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
@@ -309,9 +361,11 @@
 
     <!-- TAB 3: LEADERBOARD & FINAL SUMMARY -->
     <section id="view-leaderboard" class="hidden space-y-6">
-      <div class="bg-gradient-to-l from-navy-900 via-navy-800 to-navy-900 text-white rounded-3xl p-8 shadow-xl border-b-4 border-gold-500 flex flex-wrap items-center justify-between gap-6">
+      <div
+        class="bg-gradient-to-l from-navy-900 via-navy-800 to-navy-900 text-white rounded-3xl p-8 shadow-xl border-b-4 border-gold-500 flex flex-wrap items-center justify-between gap-6">
         <div>
-          <span class="inline-block bg-gold-500/20 border border-gold-400/40 text-gold-200 text-xs font-bold px-3 py-1 rounded-full mb-3">
+          <span
+            class="inline-block bg-gold-500/20 border border-gold-400/40 text-gold-200 text-xs font-bold px-3 py-1 rounded-full mb-3">
             סיכום מסכם · 23.12.2026 – 04.01.2027
           </span>
           <h2 class="text-3xl font-black mb-1">טבלת המובילים — תהילים 13×13</h2>
@@ -322,7 +376,8 @@
             <div id="lb-grand-total" class="text-3xl font-black text-gold-200">0 / 169</div>
             <div class="text-xs text-slate-300 mt-0.5">סך דיווחים קבוצתי</div>
           </div>
-          <button id="copy-final-summary-btn" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg transition">
+          <button id="copy-final-summary-btn"
+            class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg transition">
             <span>📋 העתק סיכום סופי ל-Google Chat</span>
           </button>
         </div>
@@ -333,8 +388,11 @@
     </section>
   </main>
 
-  <footer id="footer-text" class="max-w-[1440px] w-full mx-auto px-6 lg:px-10 py-5 text-center text-xs text-slate-500 border-t border-slate-200/60 mt-4"></footer>
+  <footer id="footer-text"
+    class="max-w-[1440px] w-full mx-auto px-6 lg:px-10 py-5 text-center text-xs text-slate-500 border-t border-slate-200/60 mt-4">
+  </footer>
 
   <script type="module" src="./js/app.js"></script>
 </body>
+
 </html>
