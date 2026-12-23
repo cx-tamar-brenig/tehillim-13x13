@@ -105,19 +105,23 @@ function renderAll() {
   renderLeaderboard(state.checkins);
 }
 
-async function toggleParticipant(dayNum, name) {
+async function setParticipantChecked(dayNum, name, checkedValue) {
   if (!isDayUnlocked(dayNum)) {
     showToast("אי אפשר לדווח על יום שעדיין לא הגיע", "⏳");
-    return;
+    return false;
   }
   if (!canUpdateParticipant(state.currentActor, name)) {
     showToast(`אין הרשאה ל-${state.currentActor} לעדכן עבור ${name}`, "🔒");
-    return;
+    return false;
   }
 
   const dayKey = `day_${dayNum}`;
   const prevVal = isChecked(state.checkins, dayNum, name);
-  const newVal = !prevVal;
+  const newVal = Boolean(checkedValue);
+
+  if (prevVal === newVal) {
+    return true;
+  }
 
   if (!state.checkins[dayKey]) state.checkins[dayKey] = {};
   state.checkins[dayKey][name] = newVal;
@@ -128,16 +132,51 @@ async function toggleParticipant(dayNum, name) {
   try {
     await upsertCheckinToSupabase(dayNum, name, newVal);
     setSyncStatus(true, "מסונכרן עם Supabase");
+    return true;
   } catch (err) {
     console.error("Supabase write error:", err);
     state.checkins[dayKey][name] = prevVal;
     saveLocalCache(state.checkins);
     renderAll();
     setSyncStatus(false, `שגיאת שמירה (${err.message})`);
-    showToast("הביטול לא נשמר בשרת — הוחזר לסטטוס הקודם", "⚠️");
+    showToast("השינוי לא נשמר בשרת — הוחזר לסטטוס הקודם", "⚠️");
+    return false;
   } finally {
     pendingWrites = Math.max(0, pendingWrites - 1);
   }
+}
+
+async function toggleParticipant(dayNum, name) {
+  const nextVal = !isChecked(state.checkins, dayNum, name);
+  await setParticipantChecked(dayNum, name, nextVal);
+}
+
+async function markTodayForCurrentActor() {
+  const maxDay = getMaxUnlockedDay();
+  if (maxDay < 1) {
+    showToast("האתגר עדיין לא נפתח לדיווח", "⏳");
+    return false;
+  }
+
+  const targetDay = isDayUnlocked(state.selectedDay) ? state.selectedDay : maxDay;
+  const actor = state.currentActor;
+
+  if (!canUpdateParticipant(actor, actor)) {
+    showToast(`אין הרשאה ל-${actor} לעדכן עבור עצמו`, "🔒");
+    return false;
+  }
+
+  const alreadyChecked = isChecked(state.checkins, targetDay, actor);
+  if (alreadyChecked) {
+    showToast(`${actor} כבר מסומן V ביום ${targetDay}`, "✅");
+    return true;
+  }
+
+  const ok = await setParticipantChecked(targetDay, actor, true);
+  if (ok) {
+    showToast(`סומן V עבור ${actor} ביום ${targetDay}!`, "✅");
+  }
+  return ok;
 }
 
 async function syncNow() {
@@ -195,7 +234,7 @@ function bindEvents() {
     );
   });
 
-  bindPsalmModal();
+  bindPsalmModal(markTodayForCurrentActor);
 }
 
 bindEvents();

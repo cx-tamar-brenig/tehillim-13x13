@@ -315,12 +315,66 @@ export function renderLeaderboard(checkins) {
   });
 }
 
-export function bindPsalmModal() {
+export function bindPsalmModal(onMarkTodayForActor) {
   const modal = document.getElementById("psalm-modal");
-  document.getElementById("open-psalm-btn").addEventListener("click", () => modal.classList.remove("hidden"));
-  document.getElementById("close-psalm-btn").addEventListener("click", () => modal.classList.add("hidden"));
-  document.getElementById("close-psalm-footer-btn").addEventListener("click", () => modal.classList.add("hidden"));
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.add("hidden");
+  const countBtn = document.getElementById("psalm-count-btn");
+  const countBadge = document.getElementById("psalm-count-badge");
+  const markVBtn = document.getElementById("psalm-mark-v-btn");
+  const resetBtn = document.getElementById("psalm-reset-btn");
+
+  let psalmCount = 0;
+
+  function renderPsalmCount() {
+    if (!countBadge || !countBtn) return;
+    countBadge.textContent = `${psalmCount} / 13`;
+    const completed = psalmCount >= 13;
+    countBtn.className = completed
+      ? "inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold px-4 py-2 rounded-xl shadow transition"
+      : "inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-navy-950 text-sm font-extrabold px-4 py-2 rounded-xl shadow transition";
+    countBadge.className = completed
+      ? "bg-white text-emerald-700 text-xs font-black px-2.5 py-0.5 rounded-full"
+      : "bg-navy-900 text-gold-200 text-xs font-black px-2.5 py-0.5 rounded-full";
+    markVBtn?.classList.toggle("hidden", !completed);
+  }
+
+  function resetPsalmCount() {
+    psalmCount = 0;
+    renderPsalmCount();
+  }
+
+  function closeModal() {
+    modal.classList.add("hidden");
+    resetPsalmCount();
+  }
+
+  document.getElementById("open-psalm-btn").addEventListener("click", () => {
+    resetPsalmCount();
+    modal.classList.remove("hidden");
   });
+
+  countBtn?.addEventListener("click", () => {
+    psalmCount += 1;
+    renderPsalmCount();
+    if (psalmCount === 13) {
+      showToast("השלמת 13 פעמים את פרק י״ג! אפשר לסמן V להיום", "🎉");
+    }
+  });
+
+  markVBtn?.addEventListener("click", async () => {
+    if (typeof onMarkTodayForActor === "function") {
+      const marked = await onMarkTodayForActor();
+      if (marked) {
+        closeModal();
+      }
+    }
+  });
+
+  resetBtn?.addEventListener("click", resetPsalmCount);
+  document.getElementById("close-psalm-btn").addEventListener("click", closeModal);
+  document.getElementById("close-psalm-footer-btn").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  renderPsalmCount();
 }
